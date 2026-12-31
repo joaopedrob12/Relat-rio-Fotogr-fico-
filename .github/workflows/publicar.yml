@@ -6,7 +6,6 @@ permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   publicar:
-    if: ${{ vars.VITE_SUPABASE_URL != '' }}
     runs-on: ubuntu-latest
     environment: { name: github-pages, url: '${{ steps.site.outputs.page_url }}' }
     steps:
@@ -16,8 +15,9 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_KEY: ${{ vars.VITE_SUPABASE_KEY }}
+          # Valores públicos: vão dentro do site. Quem protege os dados são o login e as regras do banco.
+          VITE_SUPABASE_URL: https://npdfycaqskqcvwhsauqe.supabase.co
+          VITE_SUPABASE_KEY: sb_publishable_6Ho5RinsugGMtuNNODl7Wg_DqHG3vQl
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
       - id: site

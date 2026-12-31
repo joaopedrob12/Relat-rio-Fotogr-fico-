@@ -28,7 +28,7 @@ Aplicativo (PWA) para a equipe de manutenção do Hospital Regional de Teófilo 
    Pela linha de comando: `npx supabase link`, `npx supabase db push`, `npx supabase functions deploy`.
 3. **Login.** Em Authentication, desligue "Allow new users to sign up" e exija senha de 8 caracteres.
 4. **Primeiro administrador.** Em Authentication > Users > Add user, crie o seu usuário com "Auto Confirm User". **O primeiro usuário criado vira administrador**; faça isso antes de divulgar o endereço. Os demais são criados dentro do app, em Colaboradores.
-5. **Site.** Em Settings > Secrets and variables > Actions > Variables, crie `VITE_SUPABASE_URL` e `VITE_SUPABASE_KEY` (chave *publishable*, nunca a *secret*). Em Settings > Pages, escolha "GitHub Actions". Cada envio para `main` publica o site.
+5. **Site.** O endereço do Supabase e a chave *publishable* (nunca a *secret*) ficam em `.github/workflows/publicar.yml`. Em Settings > Pages, escolha "GitHub Actions". Cada envio para `main` publica o site. Só publique depois dos passos 3 e 4.
    Qualquer hospedagem estática com HTTPS também serve: `npm run build` e publique a pasta `dist`.
 
 ## Desenvolvimento e testes
