@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+@theme {
+  --color-marinho: #0f3d75;
+  --color-azul: #1d5fb8;
+  --color-azul-claro: #e8f0fa;
+  --color-tinta: #1c2530;
+  --color-suave: #566272;
+  --color-linha: #d8dee6;
+  --color-fundo: #f3f5f8;
+}
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-fundo text-tinta antialiased; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  button, [role='button'], select, label:has(input) { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #6ea3e6; outline-offset: 2px; }
+  h1 { @apply text-xl font-bold sm:text-2xl; }
+  h2 { @apply text-base font-bold; }
+}
+@layer components {
+  .cartao { @apply rounded-xl border border-linha bg-white p-4; }
+  /* 16px evita o zoom automático do iPhone ao tocar no campo */
+  .campo { @apply block min-h-12 w-full rounded-lg border border-[#8592a3] bg-white px-3 py-2.5 text-base text-tinta placeholder:text-[#6d7988] disabled:bg-fundo; }
+  .campo[aria-invalid='true'] { @apply border-2 border-red-700; }
+  .rotulo { @apply mb-1 block text-sm font-semibold; }
+  .botao { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[#8592a3] bg-white px-4 py-2 text-base font-semibold text-marinho hover:bg-azul-claro disabled:opacity-55; }
+  .botao-azul { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-azul px-4 py-2 text-base font-semibold text-white hover:bg-marinho disabled:opacity-55; }
+  .botao-fraco { @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-azul hover:bg-azul-claro; }
+}
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; font-size: 11pt; }
+  .nao-imprimir { display: none !important; }
+  .cartao { border-color: #bbb; break-inside: auto; }
+  .junto { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

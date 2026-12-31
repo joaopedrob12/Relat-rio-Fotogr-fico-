@@ -1,0 +1,19 @@
+{
+  "name": "Relatório Fotográfico – Manutenção Predial",
+  "short_name": "Manutenção",
+  "description": "Registro fotográfico e acompanhamento das atividades de manutenção predial hospitalar",
+  "lang": "pt-BR",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#0f3d75",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-512-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [{ "name": "Novo registro fotográfico", "url": "./#/novo" }]
+}
